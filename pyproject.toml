@@ -1,0 +1,23 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "A controlled RAG evaluation study over ArXiv robotics papers: naive vs advanced retrieval across model sizes."
+readme = "README.md"
+authors = [
+    { name = "aniruddha-atre", email = "aniruddhanitinatre@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "arxiv>=3.0.0",
+    "chromadb>=1.5.9",
+    "groq>=1.4.0",
+    "pymupdf>=1.27.2.3",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "sentence-transformers>=3.0",
+    "streamlit>=1.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.local
+.env.*.local
+
+# uv
+.uv-cache/
+
+# Build / dist
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Data (raw PDFs, embeddings, indexes — too large + reproducible)
+data/*
+!data/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Folders
+.streamlit
+
+notes
+/notes/PROJECT_TRACKER.md # Personal engineering tracker
+

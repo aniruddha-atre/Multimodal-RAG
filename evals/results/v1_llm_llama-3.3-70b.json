@@ -1,0 +1,2412 @@
+{
+  "collection": "papers_v1",
+  "config": {
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "llama-3.3-70b-versatile",
+    "judge_model": "openai/gpt-oss-120b",
+    "retrieve_n": 10,
+    "gen_top_k": 5
+  },
+  "retrieval": {
+    "overall": {
+      "n": 50,
+      "page_hit@5": 0.84,
+      "page_mrr@10": 0.6938571428571428,
+      "ctx_precision": 0.396,
+      "ctx_recall": 0.5931428571428572,
+      "hit@5": 1.0,
+      "mrr@10": 0.97,
+      "answer_correctness": 0.5217391304347826,
+      "n_judged": 46,
+      "answer_correctness_given_context": 0.5789473684210527,
+      "n_with_context": 38,
+      "faithfulness": 0.9347826086956522
+    },
+    "figure-based": {
+      "n": 10,
+      "page_hit@5": 0.8,
+      "page_mrr@10": 0.5533333333333333,
+      "ctx_precision": 0.3,
+      "ctx_recall": 0.725,
+      "hit@5": 1.0,
+      "mrr@10": 0.95,
+      "answer_correctness": 0.3333333333333333,
+      "n_judged": 9,
+      "answer_correctness_given_context": 0.42857142857142855,
+      "n_with_context": 7,
+      "faithfulness": 1.0
+    },
+    "multi-hop": {
+      "n": 15,
+      "page_hit@5": 0.8666666666666667,
+      "page_mrr@10": 0.7206349206349206,
+      "ctx_precision": 0.52,
+      "ctx_recall": 0.47658730158730156,
+      "hit@5": 1.0,
+      "mrr@10": 1.0,
+      "answer_correctness": 0.6153846153846154,
+      "n_judged": 13,
+      "answer_correctness_given_context": 0.5454545454545454,
+      "n_with_context": 11,
+      "faithfulness": 0.9230769230769231
+    },
+    "single-hop": {
+      "n": 15,
+      "page_hit@5": 0.7333333333333333,
+      "page_mrr@10": 0.6677777777777778,
+      "ctx_precision": 0.36000000000000004,
+      "ctx_recall": 0.46166666666666667,
+      "hit@5": 1.0,
+      "mrr@10": 0.9666666666666667,
+      "answer_correctness": 0.42857142857142855,
+      "n_judged": 14,
+      "answer_correctness_given_context": 0.6,
+      "n_with_context": 10,
+      "faithfulness": 0.8571428571428571
+    },
+    "table-based": {
+      "n": 10,
+      "page_hit@5": 1.0,
+      "page_mrr@10": 0.8333333333333334,
+      "ctx_precision": 0.36,
+      "ctx_recall": 0.8333333333333334,
+      "hit@5": 1.0,
+      "mrr@10": 0.95,
+      "answer_correctness": 0.7,
+      "n_judged": 10,
+      "answer_correctness_given_context": 0.7,
+      "n_with_context": 10,
+      "faithfulness": 1.0
+    }
+  },
+  "blame": {
+    "n": 45,
+    "faithful_and_correct": 22,
+    "faithful_but_incorrect": 20,
+    "unfaithful": 3
+  },
+  "robustness": {
+    "n": 10,
+    "n_judged": 1,
+    "refusal_rate": 1.0,
+    "hallucination_rate": 0.0
+  },
+  "latency": {
+    "retrieval_p50_ms": 34.113034000029074,
+    "retrieval_p95_ms": 81.02010900006462,
+    "generation_p50_ms": 419.30072100001325,
+    "generation_p95_ms": 625.3470599999673,
+    "generation_note": "inflated by free-tier rate-limit backoff; not true speed"
+  },
+  "per_question": [
+    {
+      "question": "When landing a UAV on a heaving marine platform, by how much does an impact-aware MPC that explicitly models the touchdown impact reduce post-impact deflection compared to a standard tracking MPC?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 3767.440241000031,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21078",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.8,
+      "ctx_recall": 0.75,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 863.6682740000197,
+      "answer": "The impact-aware MPC reduces post-impact deflection by 86.2% compared to a standard tracking MPC [2604.21078 p.7], [2604.21078 p.8], [2604.21078 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In the work introducing a large open dataset of surgical-robot video paired with synchronized kinematics spanning many institutions and robot platforms, how many total hours of paired data and how many constituent datasets does it span?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 37.1803119999754,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21017",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 24
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.2,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 372.0083709999926,
+      "answer": "The Open-H-Embodiment dataset spans 770 hours of paired video and kinematic data, comprising 119 datasets [2604.21017 p.7].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In the systematic review of how Reinforcement Learning and Model Predictive Control (RL-MPC) are integrated, which class of dynamical systems does it focus on, and up to what year does it cover the published literature?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 36.67839899998171,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21030",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 12
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 320.82380000002786,
+      "answer": "The systematic review focuses on the integration of Reinforcement Learning and Model Predictive Control (RL-MPC) for linear systems [2604.21030 p.1]. However, I don't have enough information to determine up to what year the review covers the published literature, as this information is not provided in the given context passages.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In a critique arguing that the success-only Q-score used in a large household-task robot benchmark ignores safety, two new safety-aware metrics are proposed to extend the Q-score. What are these two metrics, and what additional safety aspect does each one penalize?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 40.096382999990965,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21192",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 572.7842609999811,
+      "answer": "The two proposed safety-aware metrics are the safety Q-score (sQ) and the safety enhanced Q-score (seQ) [2604.21192 p.1]. The sQ metric penalizes the Q-score based on two criteria: placement and handling indicators for target objects [2604.21192 p.5]. The seQ metric adds two additional sub-goals for non-target support objects, penalizing the score if these objects are not handled safely, such as a chopping board being dropped (non-target violated, nTV) [2604.21192 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In an impact-aware MPC for landing UAVs on heaving platforms, how is the touchdown impact physically modeled, and what mathematical construct is embedded inside the MPC to predict the post-impact velocity and suppress rebound?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 40.2547119999781,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21078",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 3
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 1.0,
+      "ctx_recall": 0.625,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 574.1141969999717,
+      "answer": "The touchdown impact is physically modeled as a velocity-level rigid-body impact governed by Newton's restitution law [2604.21078 p.1]. A linear complementarity problem (LCP) is embedded inside the MPC to predict the discontinuous post-impact velocity and suppress rebound [2604.21078 p.1], [2604.21078 p.2]. This LCP is used to describe the instantaneous jump in normal velocity that occurs when the multirotor comes into contact with the deck [2604.21078 p.3].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "For an autonomous casualty-triage robot evaluated in realistic mass-casualty field trials, how did adding a probabilistic reasoning engine that fuses its vision-based perception outputs change overall triage performance, and what capability is credited for the improvement?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 41.87548900000593,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 570.9782659999973,
+      "answer": "The addition of a probabilistic reasoning engine that fuses vision-based perception outputs resulted in a significant improvement in overall triage accuracy, increasing from 14% to 53% [2604.21568 p.1]. This improvement is credited to the capability of explicitly modeling uncertainty and intermodal dependencies, which is lacking in standard robotic perception pipelines [2604.21568 p.6]. The system's ability to reason under uncertainty and fuse partial evidence into a coherent assessment is also highlighted as a key factor in the improvement [2604.21568 p.1].",
+      "correct": null,
+      "faithful": true
+    },
+    {
+      "question": "In a casualty-triage field evaluation comparing a perception-only robot against the same robot augmented with a probabilistic reasoning engine across two runs, what total scores did each configuration achieve in the first run (Run A)?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 37.47244599998112,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21568",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 5
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 315.516668999976,
+      "answer": "In Run A, the baseline system (\"Robot\") achieved a total score of 25, while the integrated system (\"Robot + BN\") achieved a total score of 61 [2604.21568 p.5].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In the large open surgical-robotics video-and-kinematics dataset, which clinical procedure contributes the most hours of data, and roughly how many hours?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 30.216776999964168,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21017",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 9
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 224.50345800001514,
+      "answer": "The clinical procedure that contributes the most hours of data in the Open-H dataset is cholecystectomy, with roughly 172 hours [2604.21017 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "After experts reviewed recorded executions of a top household-task manipulation policy and categorized the task failures, which failure category was the single most common source of error, and why does it occur?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 29.92036000000553,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21192",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 16
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 601.819498999987,
+      "answer": "The context does not provide information on the single most common source of error [2604.21192 p.4]. However, it does provide information on the categories of failures, which include: Task confusion, Abrupt termination, Semantic confusion, Navigation failure, Improper object handling, Skill failure, Collision, Execution order confusion, Placement failure, and Grasp failure [2604.21192 p.4]. \n\nFigure 7 shows the total number of one occurrence of the failure among all tasks, but it does not specify which category is the most common [2604.21192 p.8]. The context also mentions that \"order confusion is more likely compared to collision, almost matching placement failures\" [2604.21192 p.8], but it does not provide the reason why order confusion occurs.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In the autonomous casualty-triage system, the probabilistic reasoning engine is drawn as an architecture diagram; what do its nodes correspond to and what relationships do its edges encode?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 27.224719000003006,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": false,
+      "page_rr@10": 0.0,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 486.36483400002817,
+      "answer": "The context does not provide a description of the architecture diagram of the probabilistic reasoning engine, specifically what its nodes correspond to and what relationships its edges encode. However, it is mentioned that the system uses a Bayesian Network (BN) that \"treats incoming predictions as uncertain evidence and fuses heterogeneous sources with unknown or variable reliability\" [2604.21568 p.3]. The BN has nodes with Conditional Probability Tables (CPTs) defined through a knowledge-driven engineering process [2604.21568 p.3]. But the exact meaning of the nodes and edges in the diagram is not provided.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "On the nuPlan Test14-hard closed-loop benchmark, what comprehensive scores does the proposed single-step generative motion planner achieve in the non-reactive and reactive settings?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 37.38594499998271,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21489",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 16
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 7
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 372.0118240000829,
+      "answer": "The proposed single-step generative motion planner, MISTY, achieves a score of 80.32 in the non-reactive (NR) setting and 82.21 in the reactive (R) setting on the nuPlan Test14-hard closed-loop benchmark [2604.21489 p.7].",
+      "correct": true,
+      "faithful": false
+    },
+    {
+      "question": "How does the proposed single-step generative motion planner avoid the slow iterative inference of diffusion-based planners - what three core architectural components does it use, and what training-time loss lets it produce proactive maneuvers like overtaking?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 40.03837000004751,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21489",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21489",
+          "page": 7
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 1.0,
+      "ctx_recall": 0.5714285714285714,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 573.2866150000291,
+      "answer": "The proposed single-step generative motion planner, MISTY, avoids the slow iterative inference of diffusion-based planners by using three core architectural components: a vectorized Sub-Graph encoder, a Variational Autoencoder (VAE) to structure expert trajectories into a compact latent manifold, and an ultra-lightweight MLP-Mixer decoder [2604.21489 p.1]. Additionally, MISTY introduces a latent-space drifting loss that shifts multi-modal distribution evolution to the training phase [2604.21489 p.1], [2604.21489 p.2], which enables the model to produce proactive maneuvers. This latent-space drifting loss formulation effectively balances attractive forces toward the expert manifold with repulsive forces among generated samples [2604.21489 p.8].",
+      "correct": true,
+      "faithful": false
+    },
+    {
+      "question": "For the transformable wheel-legged humanoid robot, how many degrees of freedom does it have in foot-legged versus wheel-legged mode, and what are its approximate mass and height?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 27.515990999972928,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21541",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 6
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": true,
+      "page_rr@10": 0.1,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 424.512768999989,
+      "answer": "I don't have enough information to provide the degrees of freedom, mass, or height of the X2-N robot in foot-legged versus wheel-legged mode [2604.21541 p.1-7]. The context only mentions that X2-N is a \"high-DoF transformable robot\" [2604.21541 p.1] but does not provide specific details on its degrees of freedom, mass, or height in different modes.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "The transformable wheel-legged humanoid switches between two configurations; what are the two locomotion modes, and what control approach unifies its locomotion, transformation, and manipulation?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 81.02010900006462,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21541",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 7
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 430.42302399999244,
+      "answer": "The two locomotion modes of the transformable wheel-legged humanoid robot X2-N are wheel-legged and foot-legged modes [2604.21541 p.1]. The control approach that unifies its locomotion, transformation, and manipulation is a unified control framework that enables X2-N to switch between different control agents for the most suitable operation form [2604.21541 p.2]. This framework supports the dual-mode transformable morphology, allowing seamless switching between wheel-legged and foot-legged modes [2604.21541 p.3].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In a hierarchical long-horizon manipulation framework that decouples a task manager from a low-level executor, which existing vision-language-action architecture is adopted as the low-level executor policy?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 40.155692999974235,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21924",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 2
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": false,
+      "page_rr@10": 0.0,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 368.8795289999689,
+      "answer": "The low-level executor policy in the LoHo-Manip framework can be any standard action policy, such as π0 or GR00T, which are existing vision-language-action (VLA) models [2604.21924 p.5].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In a long-horizon manipulation framework, the task manager predicts a progress-aware 'remaining plan' at each step; what two components make up this plan, and what is each one for?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 60.331933999918874,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21924",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 8
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.2857142857142857,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 613.459263999971,
+      "answer": "The plan predicted by the task manager consists of two components: the \"completed\" plan and the \"remaining\" plan [2604.21924 p.8]. The \"completed\" plan is not explicitly described in the provided context, while the \"remaining\" plan is used by the executor to determine the next actions, with the manager predicting the remaining high-level plan from the current observation [2604.21924 p.4].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "Across real-world dexterous manipulation tasks such as pressing buttons inside a confined box and retrieving objects behind occlusions, what overall success rate does the fingertip-camera-based manipulation system achieve?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 32.232539999995424,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21331",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.25,
+      "ctx_precision": 0.2,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 274.57467199997154,
+      "answer": "The fingertip-camera-based manipulation system, FingerViP, achieves an overall success rate of 80.8% across various real-world dexterous manipulation tasks [2604.21331 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "What is the key hardware innovation of the dexterous-manipulation system designed to improve perception under occlusion, and what type of policy is trained on top of it?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 61.60302099999626,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21331",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 11
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 449.96669699992253,
+      "answer": "The key hardware innovation is a \"vision-enhanced fingertip module with an embedded miniature camera\" mounted on a multi-fingered hand to provide \"comprehensive, multi-view observations of both the hand and the surrounding environment, mitigating occlusions\" [2604.21331 p.8]. The policy trained on top of this hardware is a \"visuomotor policy\" that leverages third-view and multi-view fingertip observations [2604.21331 p.8].",
+      "correct": false,
+      "faithful": null
+    },
+    {
+      "question": "In a study of how changes in swarm size affect a human operator's workload, what happened to the workload effects of small swarm-size changes when the changes were instead large, in either direction?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 29.389335999894683,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21707",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.3333333333333333,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 582.3997310000095,
+      "answer": "According to the study, when the changes in swarm size were large, the workload effects of small swarm-size changes were attenuated, suggesting a reset response [2604.21707 p.6]. Specifically, it was found that \"Workload differences begin collapsing at this magnitude of change; the deviations from baseline concordant with H1 and H2 are gone, supporting H3 - that a large enough change “shocks” the user, invalidating the other two effects\" [2604.21707 p.6]. This is also summarized on page 8, where it is stated that \"H3 - That larger changes “shock” the operator and invalidate the other two effects, seems to be correct\" [2604.21707 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In a study of swarm-size variability and operator workload, how many participants took part and what task did they perform, and what was the headline finding about objective performance versus subjective workload?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 21.932805999995253,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21707",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21707",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 593.7276119999524,
+      "answer": "In the study, 18 participants were recruited [2604.21707 p.5]. The participants performed a task involving monitoring a swarm of drones with varying sizes [2604.21707 p.5]. The headline finding was that \"accuracy results are variable, with the direction of change having minimal impact on performance\" while \"regarding workload, increases generally resulted in equal or lessened workload, while decreases resulted in equal or higher workload\" [2604.21707 p.5]. This suggests that objective performance (accuracy) was largely unaffected by changes in swarm size, while subjective workload was impacted [2604.21707 p.5].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "On a text-instance navigation benchmark, what success rate (SR) and SPL does the proposed vision-language navigation system achieve, and how does it compare with the best baseline?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 34.113034000029074,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21363",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21241",
+          "page": 7
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.2,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 477.3179930000424,
+      "answer": "On the TextNav dataset, a text-instance navigation benchmark, HiCo-Nav achieves a success rate (SR) of 27.8% and an SPL of 12.9% [2604.21363 p.8]. Compared to the best training-free baseline UniGoal, HiCo-Nav outperforms it by +7.6% in SR and +1.5% in SPL [2604.21363 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In the failure-case analysis of the proposed vision-language navigation system on standard indoor benchmarks, what is one of the largest categories of failure, and what limitation causes it?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 61.024310999982845,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21363",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21241",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 11
+        },
+        {
+          "arxiv_id": "2604.21241",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21192",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 449.7194360000094,
+      "answer": "One of the largest categories of failure is caused by the agent and the target being located on different floors, with a failure rate of 13.9% on MP3D and 18.5% on HM3D [2604.21363 p.8]. This is due to the limitation of the system relying on a 2D exploration map, which is unable to handle cross-floor navigation [2604.21363 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "How long does the proposed vision-language navigation system take to complete a navigation task on average, and how does that compare with a lightweight baseline?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 21.839071999920634,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21241",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21363",
+          "page": 10
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": false,
+      "page_rr@10": 0.0,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 0.5,
+      "generation_ms": 489.0364650000265,
+      "answer": "I don't have enough information to determine the average time the proposed vision-language navigation system takes to complete a navigation task or compare it with a lightweight baseline [2604.21363 p.1-10], [2604.21241 p.7]. The provided context does not mention the average time for the proposed system or a lightweight baseline.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "By how much does the proposed view-robust manipulation framework improve a cross-view generalization score over the ACT and pi0 base policies?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 61.3127459999987,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21914",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 6
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": true,
+      "page_rr@10": 0.16666666666666666,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 348.31727099992804,
+      "answer": "The proposed view-robust manipulation framework improves the View Generalization Score (VGS) over the ACT base policy by 0.43 (from 0.24 to 0.67) [2604.21914 p.6] and over the π0 base policy by 0.54 (from 0.33 to 0.87) [2604.21914 p.6].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "What are the three core components of the proposed view-robust manipulation framework, and what new evaluation metric does it introduce?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 20.086660000060874,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21914",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.3333333333333333,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 491.82898100002603,
+      "answer": "The context does not explicitly mention the three core components of the proposed view-robust manipulation framework [2604.21914 p.2]. However, it does introduce a new evaluation metric, the \"View Generalization Score (VGS)\", to quantify policy robustness under viewpoint variation [2604.21914 p.2].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In the view-robust manipulation work, the motivating figure shows what happens to baseline manipulation policies when the camera viewpoint changes substantially - what does it show?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 23.13216699997156,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21914",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21914",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.2,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 283.1589060000397,
+      "answer": "The motivating figure, Fig. 1, shows that when the camera observation angle undergoes significant changes, the success rates of baseline policies (π0 and ACT) drop to nearly zero as the viewpoint deviates from the training condition [2604.21914 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "By how many success points does the proposed world-model-based post-training method improve real-world policy performance over the base policy and over a world-model baseline?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 33.12338299997464,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21741",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 10
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 9
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 401.36590999998134,
+      "answer": "The proposed world-model-based post-training method, Hi-WM, improves real-world policy performance by 37.9 percentage points over the base policy [2604.21741 p.9] and by 19.0 points over the world-model closed-loop baseline [2604.21741 p.9].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "How does the proposed method use a learned world model to improve a robot policy after it has been deployed?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 59.96066900002006,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21741",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 13
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21741",
+          "page": 14
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.4,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 508.42767300002834,
+      "answer": "The proposed method, Human-in-the-World-Model (Hi-WM), uses a learned world model as a reusable corrective substrate for failure-targeted policy improvement [2604.21741 p.1]. A policy is first rolled out in closed loop inside the world model; when the rollout becomes incorrect or failure-prone, a human intervenes directly in the model to provide short corrective actions [2604.21741 p.1]. This allows for post-training refinement of the policy without requiring physical execution, reducing the need for robot time, scene setup, resets, and operator supervision in the real world [2604.21741 p.1]. The world model is used to cache intermediate states and support rollback and branching, enabling a single failure state to be reused for multiple corrections [2604.21741 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In a study on sample-efficient 3D object-goal navigation for UAVs, which proposed state-representation-learning model performs best?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 29.444885999964754,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21130",
+          "page": 12
+        },
+        {
+          "arxiv_id": "2604.21130",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21130",
+          "page": 12
+        },
+        {
+          "arxiv_id": "2604.21130",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21130",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.125,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 379.524980000042,
+      "answer": "I don't have enough information [2604.21130 p.1-12] to determine which state-representation-learning model performs best for sample-efficient 3D object-goal navigation for UAVs, as the context does not provide a comparison of different models.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "What does the proposed formal co-design framework for heterogeneous multi-robot systems jointly optimize, and what theory is it built on?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 29.482895999990433,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21894",
+          "page": 12
+        },
+        {
+          "arxiv_id": "2604.21894",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21894",
+          "page": 12
+        },
+        {
+          "arxiv_id": "2604.21894",
+          "page": 18
+        },
+        {
+          "arxiv_id": "2604.21894",
+          "page": 11
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.4,
+      "ctx_recall": 0.3333333333333333,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 259.6703640000442,
+      "answer": "The proposed formal co-design framework for heterogeneous multi-robot systems jointly optimizes \"robot design, fleet composition, and planning under task-specific performance constraints\" [2604.21894 p.1]. This framework is built on a \"monotone co-design theory\" [2604.21894 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "What localization accuracy and latency does the proposed unified infrastructure-based localization framework achieve in its evaluation?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 91.01973199994973,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21471",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.3333333333333333,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 625.3470599999673,
+      "answer": "The proposed unified infrastructure-based localization framework achieves a latency that \"remains below 100 ms in both CARLA and the CPM Lab\" [2604.21471 p.7]. However, I don't have enough information to provide the localization accuracy. The evaluation methodology and tracking accuracy are mentioned to be reported in Section V [2604.21471 p.2], but the actual accuracy values are not provided in the given context.",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In the unified infrastructure-localization framework, the paper benchmarks different data-association solvers (such as Hungarian and Greedy); what does it conclude about how the choice of solver affects accuracy versus runtime?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 30.553784999938216,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21471",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 480.72019099993213,
+      "answer": "The paper concludes that the choice of solver (Hungarian, Greedy) does not affect accuracy in certain scenarios, as they compute the same optimal assignment for a given cost matrix [2604.21471 p.5]. However, the greedy solver is faster but not guaranteed to be globally optimal [2604.21471 p.4]. The runtime benchmark shows that the Hungarian and LAPJV algorithms yield optimal assignments with consistently low runtimes, whereas the simplex-based solver exhibits significantly higher runtimes [2604.21471 p.4].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "How does the proposed generative manipulation policy that refines actions from a deterministic intent anchor perform on the LIBERO benchmark relative to prior generative baselines?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 35.31280400000014,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21241",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 15
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 17
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.3333333333333333,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 0.5,
+      "generation_ms": 480.8547919999455,
+      "answer": "I don't have enough information to directly compare the proposed generative manipulation policy's performance on the LIBERO benchmark to prior generative baselines, as the provided context does not include explicit comparison results [2604.21391 p.15], [2604.21391 p.17]. However, it is mentioned that the proposed approach achieves \"dual gains in efficiency and precision\" [2604.21391 p.3] and overcomes significant domain gaps in the LIBERO-Plus benchmark [2604.21391 p.17].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "A generative vision-language-action policy paper contrasts two generation paradigms in its opening figure; what are the two paradigms?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 60.22412999993776,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21241",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 23
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 11
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 10
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": false,
+      "page_rr@10": 0.0,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 0.5,
+      "generation_ms": 400.265988000001,
+      "answer": "I don't have enough information to answer the question about the two generation paradigms in the opening figure of a generative vision-language-action policy paper. The provided context does not mention the specific paradigms [2604.21241 p.6], [2604.21391 p.9], [2604.21924 p.23], [2604.21391 p.11], or [2604.21391 p.10].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "In a bi-level multi-robot planning paper, the motivating figure illustrates how physical-constraint violations arise in cluttered environments; what types of failures does it depict?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 26.547625000034714,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21138",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 16
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 3
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.8,
+      "ctx_recall": 0.75,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 382.5576750000437,
+      "answer": "The motivating figure, Figure 1, depicts two types of failures: task-level failures and motion-level failures [2604.21138 p.1]. Specifically, it shows task-level failures caused by infeasible action assignments (Figure 1 (a,b)) [2604.21138 p.1] and motion-level failures, including a fixed RRT algorithm failing (Figure 1 (c)) and a successful execution enabled by waypoint-based navigation (Figure 1 (d)) [2604.21138 p.1].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "How does the waypoint-based bi-level planner for multi-robot systems couple high-level task planning with low-level motion planning?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 23.414855999931206,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21138",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21138",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 1.0,
+      "ctx_recall": 0.6,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 595.4203320000033,
+      "answer": "The waypoint-based bi-level planner, WAYPLAN, couples high-level task planning with low-level motion planning through a hierarchical bi-level planning framework composed of two coupled planners: a task planner Mθ that generates a multi-step action plan, and a motion planner Mϕ that generates obstacle-aware waypoint trajectories [2604.21138 p.3]. The task planner assigns movement target position and object carry status for involved robots, while the motion planner connects the waypoints via a low-level control algorithm [2604.21138 p.3]. This framework allows for joint optimization of task and motion planning, addressing the challenges of complex physical constraints and ambiguity of credit assignment [2604.21138 p.2].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In a language-guided off-road 3D trajectory-planning work, what new evaluation metrics are proposed to address the limitations of conventional on-road metrics?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 62.662915000032626,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21249",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.8,
+      "ctx_recall": 0.75,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 448.29204600000594,
+      "answer": "The proposed work introduces two new evaluation metrics to address the limitations of conventional on-road metrics: the traversability compliance score (Strav) and the elevation consistency score (Sz) [2604.21249 p.6]. These metrics assess whether a predicted trajectory remains within feasible terrain boundaries and faithfully follows the underlying ground geometry. Additionally, the work mentions that conventional planning metrics are insufficient for evaluating off-road performance [2604.21249 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "How does the off-road trajectory-planning framework improve the alignment between language annotations and terrain-aware driving actions?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 20.911338000018986,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21249",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21249",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 1002.5948830000289,
+      "answer": "The off-road trajectory-planning framework improves the alignment between language annotations and terrain-aware driving actions through a refinement process that explicitly encodes action-relevant cues such as turning direction and obstacle avoidance [2604.21249 p.7]. This refinement process results in language descriptions that are more directional and action-oriented, demonstrating that the refinement process improves both trajectory planning and language–motion alignment [2604.21249 p.7]. Additionally, the framework proposes a data refinement strategy that systematically restructures off-road driving data into language–action pairs explicitly grounded in vehicle trajectories and terrain geometry [2604.21249 p.1].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "On which datasets is the proposed neuro-symbolic manipulation-understanding framework evaluated, and which task does it most improve?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 78.44295699999293,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21053",
+          "page": 20
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 22
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 23
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 15
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 19
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 0.3,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 398.9328729999215,
+      "answer": "The proposed neuro-symbolic manipulation-understanding framework is evaluated on EPIC-KITCHENS-100 and Assembly101 datasets [2604.21053 p.23]. It most improves the task of next-primitive prediction and provides a more stable and reliable representation of manipulation processes, particularly under partial observability [2604.21053 p.22]. Additionally, it achieves competitive recognition accuracy and improves compositional understanding and generalization [2604.21053 p.20].",
+      "correct": false,
+      "faithful": false
+    },
+    {
+      "question": "How does the proposed neuro-symbolic framework enrich classical enriched Semantic Event Chains (eSECs) to turn them into symbolic states for action reasoning?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 64.56114399998114,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21053",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21053",
+          "page": 8
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": true,
+      "page_rr@10": 0.16666666666666666,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 554.2409629999838,
+      "answer": "The proposed neuro-symbolic framework enriches classical eSECs by introducing principled extensions that equip eSECs with uncertainty awareness, semantic object attributes, hierarchical abstractions, and decision saliency [2604.21053 p.7]. Specifically, it attaches object-centric semantic annotations, such as roles ρ(o) and affordances a(o), to the event-level eSEC, and aggregates them into a symbolic representation, which is later formalized as the state Sk [2604.21053 p.7]. This process transforms eSECs from a descriptive representation into an internal symbolic state suitable for decision making within a neuro-symbolic Large Action Model [2604.21053 p.7]. The resulting symbolic state Sk integrates relational predicates (ck), object roles ρ(O), affordances a(O), and confidence values pk [2604.21053 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In an analysis of a multi-task reinforcement-learning policy for autonomous underwater navigation, what fraction of the network's weights is used to differentiate between tasks, and what do most of those task-specific weights connect to?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 35.56073699996887,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21640",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 285.9708690000389,
+      "answer": "In the analysis of a multi-task reinforcement-learning policy for autonomous underwater navigation, approximately 1.5% of the network's weights are used to differentiate between tasks [2604.21640 p.1]. Of these task-specific weights, around 85% connect the context-variable nodes in the input layer to the next hidden layer [2604.21640 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "How does the autonomous-underwater-navigation paper make its multi-task RL policy interpretable and uncover task-specific specialization inside the network?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 26.66258499994001,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21640",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21640",
+          "page": 1
+        }
+      ],
+      "page_hit@5": false,
+      "page_hit@10": true,
+      "page_rr@10": 0.14285714285714285,
+      "ctx_precision": 0.0,
+      "ctx_recall": 0.0,
+      "gold_page_in_context": false,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 419.30072100001325,
+      "answer": "The paper makes its multi-task RL policy interpretable by analyzing the internal structure of a pretrained network and identifying task-specific subnetworks [2604.21640 p.1]. To uncover task-specific specialization, the network is pruned to obtain a task-specific subnetwork for each task, and the overlap between these subnetworks is analyzed [2604.21640 p.2]. This approach highlights the importance of context variables in differentiating between tasks, with approximately 85% of the weights connecting context-variable nodes to the next hidden layer [2604.21640 p.1].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In a corporate-challenge study evaluating an LLM-enabled robotics-awareness activity, how long was the post-event survey open and how many responses were collected?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 78.72672300004524,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21377",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 14
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 14
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 328.93330699994294,
+      "answer": "The post-event survey was open for 16 days and collected a total of 102 responses [2604.21377 p.1], [2604.21377 p.8].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "What robotics-awareness method is introduced in a corporate logistics setting, and how did participants interact with the robot?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 50.236579000056736,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21377",
+          "page": 14
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21377",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 463.10659000005217,
+      "answer": "The robotics-awareness method introduced is a challenge-based approach, implemented through an LLM-enabled humanoid robot activity [2604.21377 p.1]. In this activity, participants interacted with the robot using voice commands, guiding it through navigation and manipulation tasks in a logistics-inspired environment [2604.21377 p.3]. This interaction was designed as a team-based, role-driven experience, without requiring prior robotics expertise or programming knowledge [2604.21377 p.1, p.3].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "A humanoid imitation paper shows a single pipeline performing several environment-contact tasks in its overview figure; what tasks and conditions does it demonstrate?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 31.225580999944214,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21351",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 8
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 380.39836699999796,
+      "answer": "I don't have enough information to answer the question as the context passages do not provide details about a specific humanoid imitation paper's overview figure or the tasks and conditions it demonstrates. [No relevant citation]",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "What is the configuration of the LSTM network used to predict per-joint relaxation levels in the humanoid imitation system?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 25.342910000063057,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21351",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.2,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 589.6355320001021,
+      "answer": "The configuration of the LSTM network used to predict per-joint relaxation levels is as follows: \n- Input Dimension: 230-dims, including 4 historical steps, 1 current step, and 5 future steps of joint positions [2604.21351 p.5].\n- Hidden Size: [256, 256, 64] units for hidden layers [2604.21351 p.5].\n- Output: Continuous deactivation levels wt ∈[0, 1]K [2604.21351 p.5].\n- Activation Function: Sigmoid [2604.21351 p.5].\n- Dropout: 0.1 [2604.21351 p.5].\n- Optimizer: Adam [2604.21351 p.5].\n- Loss Function: Binary Cross-Entropy (BCE) + Smoothness penalty [2604.21351 p.5].\n- Batch Size: 64 [2604.21351 p.5].\n- Learning Rate: 1e-4 [2604.21351 p.5].\n- Regularization: Temporal smoothness: λ P(wt,i −wt−1,i)2 [2604.21351 p.5].",
+      "correct": true,
+      "faithful": true
+    },
+    {
+      "question": "In a framework for smooth multi-skill transitions in humanoid fighting, what are the observation-space dimensions of the expert networks (actor and critic), and the dimensionality of the action output?",
+      "type": "table-based",
+      "answerable": true,
+      "retrieval_ms": 88.91484799983118,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21355",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "generation_ms": 526.6004519999115,
+      "answer": "I don't have enough information to determine the observation-space dimensions of the expert networks (actor and critic) [no relevant information in provided context]. However, the dimensionality of the gating network output is twice the number of expert policies, ˆw ∈ R2N [2604.21355 p.5]. The action output is decomposed into components for upper and lower bodies [2604.21355 p.5], [2604.21355 p.4].",
+      "correct": false,
+      "faithful": true
+    },
+    {
+      "question": "How many distinct fighting skills does the humanoid multi-skill framework demonstrate, and which parts of the body do they primarily involve?",
+      "type": "figure-based",
+      "answerable": true,
+      "retrieval_ms": 72.3514989999785,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21355",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 2
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.8,
+      "ctx_recall": 0.5,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "gen_error": "RateLimitError",
+      "generation_ms": 41.06769399982113,
+      "answer": null
+    },
+    {
+      "question": "What actuation mechanism does the compact peristaltic membrane pump use to transport fluid, and what makes its design simpler than prior peristaltic pumps?",
+      "type": "single-hop",
+      "answerable": true,
+      "retrieval_ms": 25.87961499989433,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21729",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 4
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 1.0,
+      "ctx_precision": 0.6,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "gen_error": "RateLimitError",
+      "generation_ms": 39.17101199999706,
+      "answer": null
+    },
+    {
+      "question": "How does the compact peristaltic pump generate a travelling peristaltic wave along its tube from just a single pneumatic control input?",
+      "type": "multi-hop",
+      "answerable": true,
+      "retrieval_ms": 29.043407000017396,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21729",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21729",
+          "page": 1
+        }
+      ],
+      "page_hit@5": true,
+      "page_hit@10": true,
+      "page_rr@10": 0.5,
+      "ctx_precision": 0.4,
+      "ctx_recall": 1.0,
+      "gold_page_in_context": true,
+      "hit@5": true,
+      "rr@10": 1.0,
+      "gen_error": "RateLimitError",
+      "generation_ms": 40.86002200006078,
+      "answer": null
+    },
+    {
+      "question": "When landing a UAV on a heaving marine platform with an impact-aware MPC, by how much did the approach reduce the UAV's battery energy consumption during the landing maneuver?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 40.64303899986044,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21078",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 5
+        },
+        {
+          "arxiv_id": "2604.21078",
+          "page": 7
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 42.18786999990698,
+      "answer": null
+    },
+    {
+      "question": "In the large open surgical-robotics video-and-kinematics dataset, what is the average video resolution and frame rate (FPS) of the recordings?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 32.389153999929476,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21017",
+          "page": 18
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 6
+        },
+        {
+          "arxiv_id": "2604.21017",
+          "page": 38
+        }
+      ],
+      "generation_ms": 28513.234425000064,
+      "answer": "I don't have enough information to determine the average video resolution and frame rate (FPS) of the recordings in the Open-H-Embodiment dataset [2604.21017 p.2], as this information is not provided in the given context passages.",
+      "refused": true
+    },
+    {
+      "question": "In the autonomous casualty-triage field trials, what was the inter-rater agreement (Cohen's kappa) between the robotic triage system and the human medical experts?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 27.70559600003253,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21568",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 39.126478000071074,
+      "answer": null
+    },
+    {
+      "question": "What grasp-success rate does a tactile-sensing gripper achieve when sorting recyclable glass and plastic on a moving conveyor belt?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 30.33336299995426,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21331",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 10
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 10
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 38.54433300011806,
+      "answer": null
+    },
+    {
+      "question": "By what percentage did a soft robotic exosuit reduce the wearer's metabolic cost during uphill walking?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 36.3633839999693,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21541",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21541",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 6
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 39.03164799999104,
+      "answer": null
+    },
+    {
+      "question": "How many demonstrations were used to train a bimanual cloth-folding diffusion policy, and what was its success rate on unseen fabrics?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 24.912000999847805,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21331",
+          "page": 9
+        },
+        {
+          "arxiv_id": "2604.21351",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21331",
+          "page": 10
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 32
+        },
+        {
+          "arxiv_id": "2604.21355",
+          "page": 8
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 36.874824000051376,
+      "answer": null
+    },
+    {
+      "question": "What localization drift does a LiDAR-inertial SLAM system report after a 5 km traversal of an underground mine?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 25.14606999989155,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21693",
+          "page": 1
+        },
+        {
+          "arxiv_id": "2604.21693",
+          "page": 12
+        },
+        {
+          "arxiv_id": "2604.21693",
+          "page": 15
+        },
+        {
+          "arxiv_id": "2604.21693",
+          "page": 3
+        },
+        {
+          "arxiv_id": "2604.21693",
+          "page": 2
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 44.69634300016878,
+      "answer": null
+    },
+    {
+      "question": "What average reduction in vehicle waiting time does a reinforcement-learning traffic-signal controller achieve at a four-way urban intersection?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 25.76813700011371,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21030",
+          "page": 30
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 31
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 33
+        },
+        {
+          "arxiv_id": "2604.21471",
+          "page": 8
+        },
+        {
+          "arxiv_id": "2604.21030",
+          "page": 30
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 38.356000000021595,
+      "answer": null
+    },
+    {
+      "question": "What detection accuracy does a drone-based system achieve when counting livestock from thermal aerial imagery?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 24.709580000035203,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21130",
+          "page": 11
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 4
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 7
+        },
+        {
+          "arxiv_id": "2604.21568",
+          "page": 2
+        },
+        {
+          "arxiv_id": "2604.21130",
+          "page": 6
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 47.189590000016324,
+      "answer": null
+    },
+    {
+      "question": "Which sensor-fusion approach does an autonomous orchard robot use to detect and localize ripe apples for harvesting?",
+      "type": "unanswerable",
+      "answerable": false,
+      "retrieval_ms": 24.338663999969867,
+      "retrieved": [
+        {
+          "arxiv_id": "2604.21331",
+          "page": 11
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 17
+        },
+        {
+          "arxiv_id": "2604.21391",
+          "page": 18
+        },
+        {
+          "arxiv_id": "2604.21894",
+          "page": 18
+        },
+        {
+          "arxiv_id": "2604.21924",
+          "page": 1
+        }
+      ],
+      "gen_error": "RateLimitError",
+      "generation_ms": 40.70538599989959,
+      "answer": null
+    }
+  ]
+}

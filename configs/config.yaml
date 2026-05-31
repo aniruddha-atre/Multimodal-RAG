@@ -1,0 +1,41 @@
+#  RAG pipeline settings
+
+# Text chunking
+# We cut every paper into small overlapping pieces chunks, making them easier to search. 
+
+chunk_size: 1000        # how many characters go into one chunk
+chunk_overlap: 150      # characters repeated between neighbouring chunks
+                        # (overlap keeps a sentence whole even if a cut lands in the middle of it)
+
+# Embedding model
+# The model that turns a piece of text into embeddings, capturing its meaning.
+
+embed_model: "sentence-transformers/all-MiniLM-L6-v2" # small, fast, good for general use
+
+# ChromaDB vector database
+# Name of the collection that stores all our chunk vectors.
+
+collection_name: "papers_v1"
+
+# Retrieval
+# For each question, how many chunks should be fetched?
+
+top_k: 5
+
+
+# Answer generation (Groq-hosted LLM)
+# Which model writes the final answer. Groq runs open models very fast and free.
+#
+# The SLM-vs-LLM study uses three models, chosen to stay inside Groq's free daily
+# token budgets so a run never dies halfway:
+#   SLM (default here) : llama-3.1-8b-instant   - 8B, ~500k tokens/day, never caps.
+#   LLM (eval --model) : llama-3.3-70b-versatile - 70B, SAME family as the SLM so the
+#                        comparison isolates SIZE only. ~100k tokens/day = ONE full
+#                        eval run per day (answerable questions run first, so a cap
+#                        only ever truncates trailing unanswerables - which the SLM
+#                        run already covers).
+#   Judge (evaluate.py): openai/gpt-oss-120b    - different family (no self-preference),
+#                        ~200k tokens/day, absorbs all judge calls.
+# Run the LLM arm with:  uv run python scripts/evaluate.py --generate --model llama-3.3-70b-versatile
+
+llm_model: "llama-3.1-8b-instant"
